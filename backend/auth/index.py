@@ -74,8 +74,7 @@ def handler(event: dict, context) -> dict:
         except Exception:
             pass
 
-    token = (event.get("headers", {}).get("X-Authorization", "")
-             or params.get("token", ""))
+    token = event.get("headers", {}).get("X-Authorization", "")
     ip = (event.get("requestContext") or {}).get("identity", {}).get("sourceIp", "")
     conn = get_db()
 
